@@ -1,0 +1,22 @@
+# The repository lives on Tangled (knot.maezr.org); GitHub is a read-only
+# mirror. Every branch and tag pushed here is pushed to the same name there.
+#
+# Secret GITHUB_MIRROR_TOKEN: a GitHub token that may push to the mirror.
+when:
+  - event: push
+    branch: "**"
+    tag: "**"
+
+engine: nixery
+dependencies:
+  nixpkgs: [git]
+
+clone:
+  depth: full
+
+steps:
+  - name: Push to the GitHub mirror
+    command: |
+      git push --force \
+        "https://x-access-token:$GITHUB_MIRROR_TOKEN@github.com/MaezrFulldive/$TANGLED_REPO_NAME.git" \
+        "$TANGLED_SHA:$TANGLED_REF"
